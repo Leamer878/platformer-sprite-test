@@ -1,0 +1,13 @@
+{
+  "name": "ctf-proto",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Capture the Flag 사전 검증 프로토타입 — 배포용 루트 (Render가 이 스크립트를 사용)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm install --include=dev --prefix server && npm install --include=dev --prefix client && npm run build --prefix client",
+    "start": "npm start --prefix server"
+  }
+}

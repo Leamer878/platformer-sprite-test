@@ -1,0 +1,11 @@
+# Render 배포 설정(Blueprint).
+# Render 대시보드에서 이 저장소를 연결하면 이 파일을 읽어 자동으로 서비스를 만듭니다.
+# (수동 설정 시엔 이 값들을 그대로 입력해도 됩니다.)
+services:
+  - type: web            # 웹 서비스 (WebSocket 지원됨)
+    name: ctf-prototype  # 서비스 이름 (배포 URL 앞부분이 됨: ctf-prototype.onrender.com)
+    runtime: node
+    plan: free           # 무료 플랜
+    buildCommand: npm run build   # 서버/클라이언트 설치 + 클라이언트 빌드
+    startCommand: npm start       # 서버 실행 (게임 페이지 + 실시간 통신 동시 제공)
+    healthCheckPath: /health
